@@ -46,8 +46,8 @@ rgee::ee_Initialize(project = Sys.getenv("gee_id"),
 
 geometria <- amaraji |>
   sf::st_as_sf() |>
-  rgee::sf_as_ee() %>%
-  .$geometry()
+  rgee::sf_as_ee()  |>
+  (\(x) x$geometry()$bounds())()
 
 geometria
 
@@ -76,7 +76,7 @@ uso_solo <- purrr::map(
     download.file(url, arquivo, mode = "wb", quiet = TRUE)
 
     terra::rast(arquivo) |>
-      terra::mask(sitio) |>
+      terra::mask(amaraji) |>
       terra::toMemory()
 
   },
