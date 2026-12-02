@@ -4,6 +4,8 @@ library(geobr)
 
 library(tidyverse)
 
+library(rgee)
+
 library(terra)
 
 library(tidyterra)
