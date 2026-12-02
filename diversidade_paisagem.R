@@ -296,8 +296,7 @@ div_paisagem |>
         legend.title = element_text(size = 20, color = "black"),
         legend.position = "bottom",
         panel.background = element_rect(linewidth = 1,
-                                        color = "black")) +
-  ggview::canvas(height = 10, width = 12)
+                                        color = "black"))
 
 ggsave(filename = "./diversidade_paisagem.png",
        height = 10, width = 12)
