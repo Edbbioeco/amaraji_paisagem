@@ -55,31 +55,31 @@ geometria
 
 uso_solo <- purrr::map(
   1985:2025,
-  purrr::in_parallel(
+  \(periodo){
 
-    \(periodo){
+    url <- ee$ImageCollection("projects/mapbiomas-public/assets/brazil/lulc/v1")$
+      filter(ee$Filter$eq("collection_id", 11))$
+      filter(ee$Filter$eq("year", periodo))$
+      first()$
+      select("classification")$
+      getDownloadURL(
+        list(
+          region = geometria,
+          scale = 30,
+          crs = "EPSG:4326",
+          format = "GEO_TIFF"
+        )
+      )
 
-      tryCatch({
+    arquivo <- tempfile(fileext = ".tif")
 
-        terra::rast(paste0(
-          "https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection_10/lulc/coverage/brazil_coverage_",
-          periodo,
-          ".tif")) |>
-          terra::crop(amaraji) |>
-          terra::mask(amaraji)
+    download.file(url, arquivo, mode = "wb", quiet = TRUE)
 
-        },
-        error = \(e) {
+    terra::rast(arquivo) |>
+      terra::mask(sitio) |>
+      terra::toMemory()
 
-          message("Erro no ano ", periodo, ": ", e$message) |>
-            crayon::red()
-          NULL
-
-        })
-
-    }
-
-  ),
+  },
   .progress = TRUE) |>
   setNames(1985:2025 |> as.character())
 
