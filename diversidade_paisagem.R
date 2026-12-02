@@ -53,6 +53,8 @@ geometria
 
 ## Baixar ----
 
+options(timeout = 1200)
+
 uso_solo <- purrr::map(
   1985:2025,
   \(periodo){
