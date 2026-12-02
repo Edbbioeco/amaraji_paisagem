@@ -395,8 +395,7 @@ df_area_classes |>
         panel.background = element_rect(linewidth = 1,
                                         color = "black"),
         plot.title = element_text(size = 20, color = "black"),
-        plot.subtitle = element_text(size = 17.5, color = "black")) +
-  ggview::canvas(height = 10, width = 12)
+        plot.subtitle = element_text(size = 17.5, color = "black"))
 
 ggsave(filename = "./serie_temporal_area_classes.png",
        height = 10, width = 12)
