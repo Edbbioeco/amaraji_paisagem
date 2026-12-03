@@ -327,7 +327,7 @@ area_manchas <- purrr::imap_dfr(
   manchas,
   purrr::in_parallel(
 
-    ~tibble::tibble(`Área média dos fragmentos (km²)` = .x |>
+    ~tibble::tibble(media = .x |>
                       terra::expanse(unit="km",
                                      byValue=TRUE) |>
                       dplyr::pull(area) |>
