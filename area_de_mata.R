@@ -429,3 +429,6 @@ area_por_macha |>
         legend.text = element_text(size = 20, color = "black"),
         legend.title = element_text(size = 20, color = "black"),
         legend.position = "bottom")
+
+ggsave(filename = "./area_por_fragmentos_mata.png",
+       height = 10, width = 12)
