@@ -414,3 +414,18 @@ area_por_macha <- purrr::imap_dfr(
   .progress = TRUE)
 
 area_por_macha
+
+### Gráfico ----
+
+area_por_macha |>
+  ggplot(aes(Ano, area)) +
+  ggbeeswarm::geom_quasirandom() +
+  labs(y = "Área do fragmento (km²)") +
+  theme_classic() +
+  theme(axis.text = element_text(size = 20, color = "black"),
+        axis.text.x = element_text(angle = 90, hjust = 0),
+        axis.title = element_text(size = 20, color = "black"),
+        axis.line = element_line(color = "black", linewidth = 1),
+        legend.text = element_text(size = 20, color = "black"),
+        legend.title = element_text(size = 20, color = "black"),
+        legend.position = "bottom")
