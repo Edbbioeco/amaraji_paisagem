@@ -386,8 +386,7 @@ area_manchas |>
         axis.line = element_line(color = "black", linewidth = 1),
         legend.text = element_text(size = 20, color = "black"),
         legend.title = element_text(size = 20, color = "black"),
-        legend.position = "bottom") +
-  ggview::canvas(height = 10, width = 12)
+        legend.position = "bottom")
 
 ggsave(filename = "./area_media_sd_fragmentos_mata.png",
        height = 10, width = 12)
