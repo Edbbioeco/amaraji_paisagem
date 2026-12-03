@@ -332,6 +332,11 @@ area_manchas <- purrr::imap_dfr(
                                      byValue=TRUE) |>
                       dplyr::pull(area) |>
                       mean(),
+                    mediana = .x |>
+                      terra::expanse(unit="km",
+                                     byValue=TRUE) |>
+                      dplyr::pull(area) |>
+                      median(),
                     max = .x |>
                       terra::expanse(unit="km",
                                      byValue=TRUE) |>
