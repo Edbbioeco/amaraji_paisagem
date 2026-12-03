@@ -396,3 +396,21 @@ area_manchas |>
 
 ggsave(filename = "./area_media_sd_fragmentos_mata.png",
        height = 10, width = 12)
+
+## Área das manchas ----
+
+### Calcular as áreas de cada mancha por ano ----
+
+area_por_macha <- purrr::imap_dfr(
+  manchas,
+  \(raster, ano){
+
+    raster |>
+      terra::expanse(unit = "km",
+                     byValue = TRUE) |>
+      dplyr::mutate(Ano = ano)
+
+    },
+  .progress = TRUE)
+
+area_por_macha
