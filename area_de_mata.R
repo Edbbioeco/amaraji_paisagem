@@ -312,8 +312,7 @@ qtd_manchas |>
         legend.title = element_text(size = 20, color = "black"),
         legend.position = "bottom",
         panel.background = element_rect(linewidth = 1,
-                                        color = "black")) +
-  ggview::canvas(height = 10, width = 12)
+                                        color = "black"))
 
 ggsave(filename = "./quantidade_fragmentos_mata.png",
        height = 10, width = 12)
