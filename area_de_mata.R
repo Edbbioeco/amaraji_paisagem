@@ -355,15 +355,12 @@ area_manchas |>
   ggplot(aes(Ano, media)) +
   geom_line(linewidth = 1) +
   labs(y = "Área do fragmento (km²)") +
-  theme_bw() +
+  theme_classic() +
   theme(axis.text = element_text(size = 20, color = "black"),
         axis.title = element_text(size = 20, color = "black"),
+        axis.line = element_line(color = "black", linewidth = 1),
         legend.text = element_text(size = 20, color = "black"),
-        legend.title = element_text(size = 20, color = "black"),
-        legend.position = "bottom",
-        panel.background = element_rect(linewidth = 1,
-                                        color = "black")) +
-  ggview::canvas(height = 10, width = 12)
+        legend.title = element_text(size = 20, color = "black"))
 
 ggsave(filename = "./area_media_fragmentos_mata.png",
        height = 10, width = 12)
