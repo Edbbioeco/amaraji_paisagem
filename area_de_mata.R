@@ -408,7 +408,7 @@ area_por_macha <- purrr::imap_dfr(
     raster |>
       terra::expanse(unit = "km",
                      byValue = TRUE) |>
-      dplyr::mutate(Ano = ano)
+      dplyr::mutate(Ano = ano |> as.character())
 
     },
   .progress = TRUE)
