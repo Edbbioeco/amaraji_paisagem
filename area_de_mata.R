@@ -368,20 +368,25 @@ ggsave(filename = "./area_media_fragmentos_mata.png",
        height = 10, width = 12)
 
 area_manchas |>
-  ggplot(aes(Ano, `Área média dos fragmentos (km²)`)) +
-  geom_line(linewidth = 1) +
-  geom_point(size = 5) +
-  geom_errorbar(aes(y = `Área média dos fragmentos (km²)`,
-                    ymin = `Área média dos fragmentos (km²)` - sd,
-                    ymax = `Área média dos fragmentos (km²)` + sd)) +
-  theme_bw() +
+  ggplot() +
+  geom_line(aes(Ano, max, color = "Área máxima"),
+            linewidth = 1) +
+  geom_line(aes(Ano, `Área média dos fragmentos (km²)`, color = "Área média"),
+            linewidth = 1) +
+  geom_line(aes(Ano, min, color = "Área mínima"),
+            linewidth = 1) +
+  labs(y = "Área do fragmento (km²)",
+       color = NULL) +
+  scale_color_manual(values = c("forestgreen",
+                                "black",
+                                "red")) +
+  theme_classic() +
   theme(axis.text = element_text(size = 20, color = "black"),
         axis.title = element_text(size = 20, color = "black"),
+        axis.line = element_line(color = "black", linewidth = 1),
         legend.text = element_text(size = 20, color = "black"),
         legend.title = element_text(size = 20, color = "black"),
-        legend.position = "bottom",
-        panel.background = element_rect(linewidth = 1,
-                                        color = "black")) +
+        legend.position = "bottom") +
   ggview::canvas(height = 10, width = 12)
 
 ggsave(filename = "./area_media_sd_fragmentos_mata.png",
