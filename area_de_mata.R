@@ -12,8 +12,6 @@ library(crayon)
 
 library(tidyterra)
 
-library(ggview)
-
 library(magick)
 
 # Município de Amaraji ----
