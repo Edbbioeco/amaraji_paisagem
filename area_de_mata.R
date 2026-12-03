@@ -262,8 +262,8 @@ ggsave(filename = "./area_mata.png",
 manchas <- purrr::map(uso_trat_mata,
                       purrr::in_parallel(
 
-                        ~.x |> terra::patches(directions=8,
-                                              zeroAsNA=TRUE)
+                        ~.x |> terra::patches(directions = 8,
+                                              zeroAsNA = TRUE)
 
                       ),
                       .progress = TRUE)
