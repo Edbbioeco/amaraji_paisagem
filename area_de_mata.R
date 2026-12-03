@@ -374,7 +374,7 @@ area_manchas |>
   ggplot() +
   geom_line(aes(Ano, max, color = "Área máxima"),
             linewidth = 1) +
-  geom_line(aes(Ano, `Área média dos fragmentos (km²)`, color = "Área média"),
+  geom_line(aes(Ano, media, color = "Área média"),
             linewidth = 1) +
   geom_line(aes(Ano, min, color = "Área mínima"),
             linewidth = 1) +
