@@ -110,19 +110,21 @@ codigos
 
 ## Filtrar para as áreas de mata ----
 
-uso_trat_mata <- purrr::imap(
+uso_trat_mata <- purrr::map(
   uso_solo_trat,
-  ~.x |>
-    tidyterra::mutate(
-      !!{{paste0("brazil_coverage_", .y)}} := dplyr::case_when(
+  \(raster){
 
-        .data[[paste0("brazil_coverage_", .y)]] %in%
-          (codigos |> as.numeric()) ~ "Mata",
-        .default = .data[[paste0("brazil_coverage_", .y)]] |> as.character()
+    raster |>
+      tidyterra::rename("uso_cobertura" = 1) |>
+      tidyterra::mutate(uso_cobertura = dplyr::case_when(
 
-      )
-    ) |>
-    tidyterra::filter(.data[[paste0("brazil_coverage_", .y)]] == "Mata"),
+        uso_cobertura %in% codigos ~ "Vegetação natural",
+        .default = uso_cobertura
+
+        )) |>
+      tidyterra::filter(uso_cobertura == "Vegetação natural")
+
+    },
   .progress = TRUE)
 
 uso_trat_mata
