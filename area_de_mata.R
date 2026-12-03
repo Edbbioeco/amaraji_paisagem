@@ -40,6 +40,16 @@ ggplot() +
 rgee::ee_Initialize(project = Sys.getenv("gee_id"),
                     drive = TRUE)
 
+## Extrair geometrias ----
+
+geometria <- amaraji |>
+  sf::st_make_valid() |>
+  sf::st_as_sf() |>
+  rgee::sf_as_ee()  |>
+  (\(x) x$geometry()$bounds())()
+
+geometria
+
 ## Baixar ----
 
 uso_solo <- purrr::map(
