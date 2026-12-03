@@ -352,8 +352,9 @@ area_manchas
 ## Visualizar a série temporal ----
 
 area_manchas |>
-  ggplot(aes(Ano, `Área média dos fragmentos (km²)`)) +
+  ggplot(aes(Ano, media)) +
   geom_line(linewidth = 1) +
+  labs(y = "Área do fragmento (km²)") +
   theme_bw() +
   theme(axis.text = element_text(size = 20, color = "black"),
         axis.title = element_text(size = 20, color = "black"),
