@@ -226,3 +226,13 @@ cores_vetor <- vetorizar_cores(classes = uso_solo_trat |>
                                  unique())
 
 cores_vetor
+
+### Nomes ----
+
+nomes_vetor <- vetorizar_classes(classes = uso_solo_trat |>
+                                   terra::rast() |>
+                                   terra::freq()|>
+                                   tidyterra::pull(value) |>
+                                   unique())
+
+nomes_vetor
