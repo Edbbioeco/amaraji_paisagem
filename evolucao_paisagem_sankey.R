@@ -82,3 +82,18 @@ uso_solo <- purrr::map(
   setNames(1985:2025 |> as.character())
 
 uso_solo
+
+## Tratar os dados para formato categórico ----
+
+uso_solo_trat <- purrr::map(
+  uso_solo,
+  \(raster){
+
+    raster |>
+      tidyterra::rename("uso_cobertura" = 1) |>
+      tidyterra::mutate(uso_cobertura = uso_cobertura |> as.character())
+
+    },
+  .progress = TRUE)
+
+uso_solo_trat
