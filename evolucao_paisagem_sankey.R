@@ -46,3 +46,39 @@ geometria <- amaraji |>
   (\(x) x$geometry()$bounds())()
 
 geometria
+
+## Baixar ----
+
+options(timeout = 1200)
+
+uso_solo <- purrr::map(
+  1985:2025,
+  \(periodo){
+
+    url <- ee$ImageCollection("projects/mapbiomas-public/assets/brazil/lulc/v1")$
+      filter(ee$Filter$eq("collection_id", 11))$
+      filter(ee$Filter$eq("year", periodo))$
+      first()$
+      select("classification")$
+      getDownloadURL(
+        list(
+          region = geometria,
+          scale = 30,
+          crs = "EPSG:4326",
+          format = "GEO_TIFF"
+        )
+      )
+
+    arquivo <- tempfile(fileext = ".tif")
+
+    download.file(url, arquivo, mode = "wb", quiet = TRUE)
+
+    terra::rast(arquivo) |>
+      terra::mask(amaraji) |>
+      terra::toMemory()
+
+  },
+  .progress = TRUE) |>
+  setNames(1985:2025 |> as.character())
+
+uso_solo
