@@ -214,3 +214,15 @@ df_fluxos <- purrr::map(
   .progress = TRUE)
 
 df_fluxos
+
+## Vetores ----
+
+### Cores ----
+
+cores_vetor <- vetorizar_classes(classes = uso_solo_trat |>
+                                    terra::rast() |>
+                                    terra::freq()|>
+                                    tidyterra::pull(value) |>
+                                    unique())
+
+cores_vetor
