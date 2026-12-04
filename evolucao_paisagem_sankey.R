@@ -174,3 +174,17 @@ df_classes <- purrr::map_dfr(
   dplyr::distinct(codigo, classe)
 
 df_classes
+
+## Criar sequencias de comparações ----
+
+comp <- purrr::map2(
+  1985:2025 |> head(-1),
+  1985:2025 |> tail(-1),
+  \(numero1, numero2){
+
+    c(numero1, numero2) |> as.character()
+
+    },
+  .progress = TRUE)
+
+comp
