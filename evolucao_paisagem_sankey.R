@@ -254,28 +254,43 @@ nomes_vetor
 
 ## Gráficos de Sankey ----
 
-purrr::map(
+purrr::imap(
   df_fluxos,
-  \(fluxo){
+  \(fluxo, anos){
 
     fluxo |>
-      ggplot(aes(x = layer,
-                 stratum = classe,
-                 alluvium = id,
-                 y = area,
-                 fill = classe)) +
-      ggalluvial::geom_flow(alpha = 0.6) +
-      ggalluvial::geom_stratum() +
-      geom_text(stat = "stratum",
-                aes(label = classe),
-                size = 2.5) +
-      scale_fill_manual(values = cores_vetor,
-                        labels = nomes_vetor,
-                        breaks = nomes_vetor) +
+      dplyr::filter(classe_origem != classe_destino) |>
+      ggplot(aes(axis1 = classe_origem,
+                 axis2 = classe_destino,
+                 y = area / 1e6)) +
+      ggalluvial::geom_alluvium(aes(fill = classe_origem),
+                                alpha = 0.7,
+                                width = 1/4,
+                                color = "black",
+                                linewidth = 0.1) +
+      ggalluvial::geom_stratum(aes(fill = after_stat(stratum)),
+                               width = 1/4,
+                               color = "black") +
+      scale_x_discrete(limits = anos |>
+                         stringr::str_split_1(" - "),
+                       expand = c(.1, .1)) +
+      scale_fill_manual(values = cores_classes) +
       labs(x = NULL,
-           y = expression("Área (km"^2*")"),
-           fill = "Classe") +
-      theme_minimal()
+           y = expression("Área que mudou de classe (km"^2*")"),
+           fill = "Classe")  +
+      theme_bw() +
+      theme(axis.text = element_text(size = 20, color = "black"),
+            axis.title = element_text(size = 20, color = "black"),
+            legend.text = element_text(size = 20, color = "black"),
+            legend.title = element_text(size = 20, color = "black"),
+            legend.position = "bottom",
+            strip.text = element_text(size = 30, color = "black"),
+            strip.background = element_rect(color = "black",
+                                            linewidth = 1),
+            panel.background = element_rect(linewidth = 1,
+                                            color = "black"),
+            plot.title = element_text(size = 20, color = "black"),
+            plot.subtitle = element_text(size = 17.5, color = "black"))
 
-    },
+  },
   .progress = TRUE)
