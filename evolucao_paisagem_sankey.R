@@ -107,3 +107,22 @@ source("https://raw.githubusercontent.com/Edbbioeco/mapbiomas_classes/main/cor_c
 ### Nomes das classes ----
 
 source("https://raw.githubusercontent.com/Edbbioeco/mapbiomas_classes/main/nome_classe_funcao.R")
+
+## Extrair informações das classes ----
+
+### Cores ----
+
+cores <- purrr::map(
+  uso_solo_trat,
+  \(raster){
+
+    vetorizar_cores(classes = raster |>
+                      terra::values() |>
+                      as.vector() |>
+                      na.omit() |>
+                      unique())
+
+    },
+  .progress = TRUE)
+
+cores
