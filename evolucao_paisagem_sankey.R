@@ -117,10 +117,8 @@ cores <- purrr::map(
   \(raster){
 
     vetorizar_cores(classes = raster |>
-                      terra::values() |>
-                      as.vector() |>
-                      na.omit() |>
-                      unique())
+                      terra::freq() |>
+                      tidyterra::pull(value))
 
     },
   .progress = TRUE)
