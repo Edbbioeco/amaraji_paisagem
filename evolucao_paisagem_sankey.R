@@ -188,3 +188,29 @@ comp <- purrr::map2(
   .progress = TRUE)
 
 comp
+
+## Criar dataframe dos fluxos ----
+
+df_fluxos <- purrr::map(
+  comp,
+  \(comparacoes){
+
+    uso_solo_trat[comparacoes] |>
+      terra::rast() |>
+      (\(raster){
+        raster |>
+          terra::expanse(byValue = TRUE) |>
+          dplyr::rename("codigo" = 2) |>
+          dplyr::mutate(layer = names(raster)[layer])
+
+      })() |>
+      dplyr::mutate(dplyr::across(.cols = -area,
+                                  .fns = ~.x |> as.character())) |>
+      dplyr::left_join(df_classes, by = "codigo") |>
+      dplyr::mutate(classe = classe |>
+                      forcats::fct_reorder(codigo))
+
+    },
+  .progress = TRUE)
+
+df_fluxos
