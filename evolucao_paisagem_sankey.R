@@ -97,3 +97,9 @@ uso_solo_trat <- purrr::map(
   .progress = TRUE)
 
 uso_solo_trat
+
+## Importar funções ----
+
+### Cores das classes ----
+
+source("https://raw.githubusercontent.com/Edbbioeco/mapbiomas_classes/main/cor_classes_funcao.R")
