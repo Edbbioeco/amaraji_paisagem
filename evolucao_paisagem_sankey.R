@@ -211,7 +211,14 @@ df_fluxos <- purrr::map(
                       forcats::fct_reorder(codigo))
 
     },
-  .progress = TRUE)
+  .progress = TRUE) |>
+  purrr::set_names(purrr::map(
+    comp,
+    \(num){
+
+      paste0(num[[1]], " - ", num[[2]])
+
+      }))
 
 df_fluxos
 
