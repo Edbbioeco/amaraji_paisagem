@@ -198,19 +198,27 @@ df_fluxos <- purrr::map(
     uso_solo_trat[comparacoes] |>
       terra::rast() |>
       (\(raster){
-        raster |>
-          terra::expanse(byValue = TRUE) |>
-          dplyr::rename("codigo" = 2) |>
-          dplyr::mutate(layer = names(raster)[layer])
+
+        terra::concats(raster[[1]],
+                       raster[[2]])
 
       })() |>
-      dplyr::mutate(dplyr::across(.cols = -area,
-                                  .fns = ~.x |> as.character())) |>
-      dplyr::left_join(df_classes, by = "codigo") |>
-      dplyr::mutate(classe = classe |>
-                      forcats::fct_reorder(codigo))
+      terra::expanse(byValue = TRUE) |>
+      dplyr::select(-layer) |>
+      dplyr::rename("transicao" = 1) |>
+      tidyr::separate_wider_delim(cols = transicao,
+                                  delim = "_",
+                                  names = c("origem", "destino")) |>
+      dplyr::left_join(df_classes |>
+                         dplyr::rename("origem" = codigo,
+                                       "classe_origem" = classe),
+                       by = "origem") |>
+      dplyr::left_join(df_classes |>
+                         dplyr::rename("destino" = codigo,
+                                       "classe_destino" = classe),
+                       by = "destino")
 
-    },
+  },
   .progress = TRUE) |>
   purrr::set_names(purrr::map(
     comp,
@@ -218,7 +226,7 @@ df_fluxos <- purrr::map(
 
       paste0(num[[1]], " - ", num[[2]])
 
-      }))
+    }))
 
 df_fluxos
 
