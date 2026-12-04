@@ -143,3 +143,22 @@ nomes <- purrr::map(
   .progress = TRUE)
 
 nomes
+
+## Visualizar ----
+
+purrr::pmap(
+  list(uso_solo_trat,
+       uso_solo_trat |> names(),
+       cores,
+       nomes),
+  \(raster, ano, cor, nome){
+
+    ggplot() +
+      tidyterra::geom_spatraster(data = raster) +
+      scale_fill_manual(values = cor,
+                        labels = nome,
+                        na.translate = FALSE) +
+      labs(title = ano)
+
+    },
+  .progress = TRUE)
