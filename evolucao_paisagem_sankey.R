@@ -126,3 +126,20 @@ cores <- purrr::map(
   .progress = TRUE)
 
 cores
+
+### Nomes ----
+
+nomes <- purrr::map(
+  uso_solo_trat,
+  \(raster){
+
+    vetorizar_classes(classes = raster |>
+                        terra::values() |>
+                        as.vector() |>
+                        na.omit() |>
+                        unique())
+
+  },
+  .progress = TRUE)
+
+nomes
