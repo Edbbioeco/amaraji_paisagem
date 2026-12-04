@@ -132,10 +132,8 @@ nomes <- purrr::map(
   \(raster){
 
     vetorizar_classes(classes = raster |>
-                        terra::values() |>
-                        as.vector() |>
-                        na.omit() |>
-                        unique())
+                        terra::freq() |>
+                        tidyterra::pull(value))
 
   },
   .progress = TRUE)
