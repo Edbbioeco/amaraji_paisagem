@@ -236,3 +236,31 @@ nomes_vetor <- vetorizar_classes(classes = uso_solo_trat |>
                                    unique())
 
 nomes_vetor
+
+## Gráficos de Sankey ----
+
+purrr::map(
+  df_fluxos,
+  \(fluxo){
+
+    fluxo |>
+      ggplot(aes(x = layer,
+                 stratum = classe,
+                 alluvium = id,
+                 y = area,
+                 fill = classe)) +
+      ggalluvial::geom_flow(alpha = 0.6) +
+      ggalluvial::geom_stratum() +
+      geom_text(stat = "stratum",
+                aes(label = classe),
+                size = 2.5) +
+      scale_fill_manual(values = cores_vetor,
+                        labels = nomes_vetor,
+                        breaks = nomes_vetor) +
+      labs(x = NULL,
+           y = expression("Área (km"^2*")"),
+           fill = "Classe") +
+      theme_minimal()
+
+    },
+  .progress = TRUE)
