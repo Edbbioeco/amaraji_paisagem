@@ -158,3 +158,19 @@ purrr::pmap(
 
     },
   .progress = TRUE)
+
+# Rede de Sankey ----
+
+## Criar dataframe das classes ----
+
+df_classes <- purrr::map_dfr(
+  nomes,
+  \(nome){
+
+    nome |> tibble::enframe(name = "codigo", value = "classe")
+
+    },
+  .progress = TRUE) |>
+  dplyr::distinct(codigo, classe)
+
+df_classes
