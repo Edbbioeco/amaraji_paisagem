@@ -254,7 +254,7 @@ nomes_vetor
 
 ## Gráficos de Sankey ----
 
-purrr::imap(
+graficos_sankey <- purrr::imap(
   df_fluxos,
   \(fluxo, anos){
 
@@ -292,5 +292,7 @@ purrr::imap(
             plot.title = element_text(size = 20, color = "black"),
             plot.subtitle = element_text(size = 17.5, color = "black"))
 
-  },
+    },
   .progress = TRUE)
+
+graficos_sankey
