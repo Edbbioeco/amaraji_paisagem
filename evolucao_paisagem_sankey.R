@@ -296,3 +296,19 @@ graficos_sankey <- purrr::imap(
   .progress = TRUE)
 
 graficos_sankey
+
+## Salvar gráficos ----
+
+purrr::imap(
+  graficos_sankey,
+  \(grafico, nome){
+
+    ggsave(plot = grafico,
+           filename = paste0("./graficos_redes/grafico_",
+                             nome,
+                             ".png"),
+           height = 12,
+           width = 16)
+
+    },
+  .progress = TRUE)
